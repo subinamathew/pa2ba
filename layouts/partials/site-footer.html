@@ -1,12 +1,21 @@
-<footer class="{{ .Site.Params.background_color_class | default "bg-black" }} bottom-0 w-100 pa3" role="contentinfo">
-  <div class="flex justify-between">
-  <a class="f4 fw4 hover-white no-underline white-70 dn dib-ns pv2 ph3" href="{{ .Site.Home.Permalink }}" >
-    &copy; {{ with .Site.Copyright | default .Site.Title }} {{ . | safeHTML }} {{ now.Format "2006"}} {{ end }}
-    <br>
-    made with ❤️ by the <a href="https://missional.eu" class="hover-white no-underline white-70">missional Company</a>
-    <br>
-    <a href="mailto:hello@missional.eu" class="hover-white no-underline white-70">hello@missional.eu</a>
-  </a>
-    <div>{{ partial "social-follow.html" . }}</div>
+<footer class="site-footer" role="contentinfo">
+  <div class="container site-footer__inner">
+    <div>
+      <a class="site-brand" style="color: #ffffff;" href="{{ site.Home.RelPermalink }}">
+        {{ site.Title }}
+      </a>
+      <p class="site-footer__meta">
+        &copy; {{ with site.Copyright | default site.Title }}{{ . | safeHTML }} {{ now.Format "2006" }}{{ end }}
+      </p>
+      <p class="site-footer__meta">
+        made with ❤️ by the <a href="https://missional.eu">missional Company</a> &middot;
+        <a href="mailto:hello@missional.eu">hello@missional.eu</a>
+      </p>
+    </div>
+    <div>
+      <p class="site-footer__meta" style="margin-top: 0;">
+        <a href="{{ "contact/" | relLangURL }}">Contact &amp; Partner Organizations</a>
+      </p>
+    </div>
   </div>
 </footer>

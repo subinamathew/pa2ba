@@ -1,0 +1,30 @@
+{{ define "main" }}
+  <article>
+    <header class="page-header">
+      <div class="container">
+        <div class="prose">
+          <h1>{{ .Title }}</h1>
+          {{ if or (not .Date.IsZero) .Params.categories }}
+            <p class="page-header__meta">
+              {{ with .Params.categories }}
+                <span>{{ delimit . ", " }}</span>
+              {{ end }}
+              {{ if and .Params.categories (not .Date.IsZero) }} &middot; {{ end }}
+              {{ if not .Date.IsZero }}
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+              {{ end }}
+            </p>
+          {{ end }}
+        </div>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          {{ .Content }}
+        </div>
+      </div>
+    </section>
+  </article>
+{{ end }}
